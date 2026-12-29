@@ -1,0 +1,209 @@
+/* Netflix Custom Controls Styles */
+
+#netflix-extension-controls {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.4) 50%, transparent 100%);
+  padding: 20px 40px 30px;
+  z-index: 9999;
+  opacity: 0;
+  transform: translateY(100%);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: none;
+}
+
+#netflix-extension-controls.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: all;
+}
+
+#netflix-extension-controls .controls-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Progress Container */
+#netflix-extension-controls .progress-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Progress Bar */
+#netflix-extension-controls .progress-bar {
+  width: 100%;
+  height: 6px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 3px;
+  outline: none;
+  cursor: pointer;
+  transition: height 0.2s ease;
+}
+
+#netflix-extension-controls .progress-bar:hover {
+  height: 8px;
+}
+
+#netflix-extension-controls .progress-bar::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  background: #e50914;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  transition: transform 0.2s ease;
+}
+
+#netflix-extension-controls .progress-bar::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  background: #ff0a16;
+}
+
+#netflix-extension-controls .progress-bar::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  background: #e50914;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  transition: transform 0.2s ease;
+}
+
+#netflix-extension-controls .progress-bar::-moz-range-thumb:hover {
+  transform: scale(1.2);
+  background: #ff0a16;
+}
+
+/* Time Display */
+#netflix-extension-controls .progress-time {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'Netflix Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 500;
+  padding: 0 4px;
+}
+
+/* Button Controls */
+#netflix-extension-controls .button-controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+#netflix-extension-controls .control-btn {
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+#netflix-extension-controls .control-btn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+#netflix-extension-controls .control-btn:active {
+  transform: scale(0.95);
+}
+
+#netflix-extension-controls .control-btn svg {
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5));
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  #netflix-extension-controls {
+    padding: 15px 20px 20px;
+  }
+  
+  #netflix-extension-controls .button-controls {
+    gap: 12px;
+  }
+  
+  #netflix-extension-controls .control-btn {
+    padding: 6px;
+  }
+  
+  #netflix-extension-controls .play-pause-btn svg {
+    width: 28px;
+    height: 28px;
+  }
+  
+  #netflix-extension-controls .control-btn:not(.play-pause-btn) svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+/* Ensure controls work in fullscreen */
+#netflix-extension-controls:-webkit-full-screen {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+}
+
+#netflix-extension-controls:-moz-full-screen {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+}
+
+#netflix-extension-controls:fullscreen {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+}
+
+/* Animation for controls appearing */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#netflix-extension-controls.visible {
+  animation: fadeInUp 0.3s ease;
+}
+
+/* Loading indicator for when controls are being restored */
+.netflix-controls-loading {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 12px 20px;
+  border-radius: 4px;
+  font-family: 'Netflix Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  z-index: 10000;
+  display: none;
+}
+
+.netflix-controls-loading.active {
+  display: block;
+  animation: fadeInUp 0.3s ease;
+}

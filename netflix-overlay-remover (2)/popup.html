@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Netflix Overlay Remover</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      width: 320px;
+      padding: 20px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: #141414;
+      color: #ffffff;
+    }
+    
+    h1 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: #e50914;
+    }
+    
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+    
+    .status-indicator {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #46d369;
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0%, 100% {
+        opacity: 1;
+      }
+      50% {
+        opacity: 0.5;
+      }
+    }
+    
+    .status-text {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.9);
+    }
+    
+    .info-section {
+      margin-bottom: 20px;
+    }
+    
+    .info-title {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: rgba(255, 255, 255, 0.7);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .info-content {
+      font-size: 13px;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.8);
+    }
+    
+    .feature-list {
+      list-style: none;
+      margin-top: 8px;
+    }
+    
+    .feature-list li {
+      padding: 6px 0;
+      padding-left: 20px;
+      position: relative;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.8);
+    }
+    
+    .feature-list li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: #46d369;
+      font-weight: bold;
+    }
+    
+    .button {
+      width: 100%;
+      padding: 10px;
+      background: #e50914;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease;
+      margin-top: 16px;
+    }
+    
+    .button:hover {
+      background: #f40612;
+    }
+    
+    .button:active {
+      transform: scale(0.98);
+    }
+    
+    .footer {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.5);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h1>Netflix Overlay Remover</h1>
+  
+  <div class="status">
+    <div class="status-indicator"></div>
+    <div class="status-text">Extension Active</div>
+  </div>
+  
+  <div class="info-section">
+    <div class="info-title">Features</div>
+    <ul class="feature-list">
+      <li>Auto-removes household restriction overlays</li>
+      <li>Preserves page layout and scrolling</li>
+      <li>Leaves Netflix native controls available</li>
+      <li>Use Netflix controls for progress, audio and subtitles</li>
+      <li>Works across SPA navigation</li>
+    </ul>
+  </div>
+  
+  <div class="info-section">
+    <div class="info-title">Keyboard Shortcuts</div>
+    <div class="info-content">
+      <strong>Space/K:</strong> Play/Pause<br>
+      <strong>←/→:</strong> Seek -10s/+10s<br>
+      <strong>M:</strong> Mute/Unmute<br>
+      <strong>F:</strong> Fullscreen
+    </div>
+  </div>
+  
+  <button class="button" id="refreshBtn">Refresh Current Tab</button>
+  
+  <div class="footer">
+    Netflix Overlay Remover v1.0.0
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
